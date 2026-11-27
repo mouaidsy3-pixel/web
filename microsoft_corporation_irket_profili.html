@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Corporation | Şirket Profili</title>
+    <!-- Sade ve modern yazı tipi: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== 1. Renkler ve Temel Değişkenler ==================== */
+        :root {
+            --bg-body: #f8fafc;           /* Çok açık gri-beyaz arka plan */
+            --bg-card: #ffffff;           /* Kartlar için saf beyaz */
+            --text-main: #0f172a;         /* Koyu lacivert-siyah ana metin */
+            --text-muted: #475569;        /* İkincil metinler için yumuşak gri */
+            --ms-blue: #0067b8;           /* Microsoft kurumsal mavi rengi */
+            --ms-blue-hover: #00559b;
+            --ms-red: #f25022;            /* Microsoft kırmızı karesi */
+            --ms-green: #7fba00;          /* Microsoft yeşil karesi */
+            --ms-cyan: #00a4ef;           /* Microsoft mavi karesi */
+            --ms-yellow: #ffb900;         /* Microsoft sarı karesi */
+            --border: #e2e8f0;            /* İnce ve sade kenarlık çizgisi */
+            --badge-bg: #f1f5f9;
+            --radius: 10px;
+        }
+
+        /* ==================== 2. Genel Sıfırlama ve Ayarlar ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2.section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background-color: var(--ms-blue);
+            border-radius: 3px;
+        }
+
+        /* ==================== 3. Üst Menü ve Microsoft Logosu ==================== */
+        header {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 64px;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        /* 4 Kareden Oluşan Resmi Microsoft Logosu */
+        .ms-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 10px);
+            grid-template-rows: repeat(2, 10px);
+            gap: 2px;
+        }
+
+        .ms-sq-red { background-color: var(--ms-red); }
+        .ms-sq-green { background-color: var(--ms-green); }
+        .ms-sq-blue { background-color: var(--ms-cyan); }
+        .ms-sq-yellow { background-color: var(--ms-yellow); }
+
+        .nav-menu {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--ms-blue);
+        }
+
+        /* ==================== 4. Giriş Bölümü (Hero) ==================== */
+        .hero {
+            padding: 76px 0 68px;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            background-color: #e6f2fb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.35rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        .hero-tagline {
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            margin-bottom: 16px;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 740px;
+            margin-bottom: 28px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--ms-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ms-blue-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ms-blue);
+            color: var(--ms-blue);
+        }
+
+        /* ==================== 5. Temel Bilgiler (Key Information) ==================== */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .fact-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: border-color 0.2s ease;
+        }
+
+        .fact-card:hover {
+            border-color: var(--ms-blue);
+        }
+
+        .fact-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 6px;
+        }
+
+        .fact-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .fact-sub {
+            display: block;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ==================== 6. Ana Ürünler ve Hizmetler ==================== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--ms-blue);
+            transform: translateY(-2px);
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .product-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .product-tags span {
+            font-size: 0.78rem;
+            background-color: var(--badge-bg);
+            color: var(--text-muted);
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        /* ==================== 7. Önemli Dönüm Noktaları ==================== */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--ms-blue);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .timeline-year {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ms-blue);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .timeline-item p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== 8. Resmi Bağlantılar ==================== */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .link-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: border-color 0.2s ease;
+            display: block;
+        }
+
+        .link-card:hover {
+            border-color: var(--ms-blue);
+        }
+
+        .link-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .link-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+        }
+
+        /* ==================== 9. Alt Bilgi (Footer) ==================== */
+        footer {
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ==================== 10. Mobil Uyumluluk ==================== */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+            .hero-tagline {
+                font-size: 1rem;
+            }
+            .nav-menu {
+                gap: 14px;
+            }
+            .nav-menu a {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#hakkinda" class="brand">
+                <div class="ms-logo-grid" aria-hidden="true">
+                    <span class="ms-sq-red"></span>
+                    <span class="ms-sq-green"></span>
+                    <span class="ms-sq-blue"></span>
+                    <span class="ms-sq-yellow"></span>
+                </div>
+                <span>Microsoft</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hakkinda">Hakkında</a></li>
+                <li><a href="#temel-bilgiler">Temel Bilgiler</a></li>
+                <li><a href="#urunler">Ürünler</a></li>
+                <li><a href="#tarihce">Tarihçe</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Giriş Bölümü (Hero & Hakkında) -->
+    <section id="hakkinda" class="hero">
+        <div class="container">
+            <span class="hero-badge">Küresel Teknoloji Lideri • NASDAQ: MSFT</span>
+            <h1>Microsoft Corporation</h1>
+            <p class="hero-tagline">«Gezegendeki her bireyin ve her kuruluşun daha fazlasını başarması için güç sağlamak.»</p>
+            <p class="hero-desc">
+                Microsoft; işletim sistemleri, bulut bilişim altyapıları, yapay zeka çözümleri, kurumsal üretkenlik yazılımları ve kişisel bilgisayar donanımları geliştiren dünyanın en büyük teknoloji şirketlerinden biridir. Küresel dijital dönüşümün merkezinde yer alarak bireylerin ve kurumların verimliliğini artırmayı hedefler.
+            </p>
+            <div class="btn-group">
+                <a href="#temel-bilgiler" class="btn btn-primary">Temel Bilgileri İncele</a>
+                <a href="#urunler" class="btn btn-secondary">Ürünler ve Hizmetler</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temel Bilgiler Bölümü -->
+    <section id="temel-bilgiler">
+        <div class="container">
+            <h2 class="section-title">Temel Bilgiler</h2>
+            <div class="facts-grid">
+                
+                <div class="fact-card">
+                    <span class="fact-label">Kurucular</span>
+                    <div class="fact-value">Bill Gates ve Paul Allen</div>
+                    <span class="fact-sub">Yazılım öncüleri</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Kuruluş Tarihi</span>
+                    <div class="fact-value">4 Nisan 1975</div>
+                    <span class="fact-sub">Albuquerque, New Mexico</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Genel Merkez</span>
+                    <div class="fact-value">Redmond, Washington, ABD</div>
+                    <span class="fact-sub">Microsoft Kampüsü</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">CEO</span>
+                    <div class="fact-value">Satya Nadella</div>
+                    <span class="fact-sub">2014'ten beri</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Çalışan Sayısı</span>
+                    <div class="fact-value">Yaklaşık 228.000+ çalışan</div>
+                    <span class="fact-sub">Dünya genelindeki ofislerde</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Yıllık Gelir</span>
+                    <div class="fact-value">~245 Milyar Dolar</div>
+                    <span class="fact-sub">2024 Mali Yılı</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Borsa Kodu</span>
+                    <div class="fact-value">NASDAQ: MSFT</div>
+                    <span class="fact-sub">Halka açık şirket</span>
+                </div>
+
+                <div class="fact-card">
+                    <span class="fact-label">Sektör</span>
+                    <div class="fact-value">Yazılım ve Bulut Bilişim</div>
+                    <span class="fact-sub">Yapay Zeka ve Donanım</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana Ürünler ve Hizmetler Bölümü -->
+    <section id="urunler">
+        <div class="container">
+            <h2 class="section-title">Ana Ürünler ve Hizmetler</h2>
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <div>
+                        <h3>Windows</h3>
+                        <p>Kişisel bilgisayarlar ve iş istasyonları için dünyanın en yaygın masaüstü işletim sistemi ve Surface donanım ailesi.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>Windows 11</span>
+                        <span>İşletim Sistemi</span>
+                        <span>Surface</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Microsoft Azure</h3>
+                        <p>Uygulama geliştirme, veri analitiği ve kurumsal altyapı yönetimi sunan lider küresel bulut bilişim platformu.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>Bulut Bilişim</span>
+                        <span>Veri Merkezleri</span>
+                        <span>DevOps</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Microsoft 365</h3>
+                        <p>Word, Excel, PowerPoint ve kurumsal iletişim platformu Teams'i bir araya getiren bulut tabanlı üretkenlik paketi.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>Office</span>
+                        <span>Microsoft Teams</span>
+                        <span>Üretkenlik</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Yapay Zeka &amp; Copilot</h3>
+                        <p>İş akışlarını hızlandıran üretken yapay zeka asistanı Copilot ve kurumsal yapay zeka geliştirme araçları.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>Microsoft Copilot</span>
+                        <span>Azure AI</span>
+                        <span>Üretken YZ</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>Xbox &amp; Oyun</h3>
+                        <p>Xbox oyun konsolları, bulut oyun teknolojileri, Xbox Game Pass abonelik servisi ve küresel oyun stüdyoları.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>Xbox</span>
+                        <span>Game Pass</span>
+                        <span>Oyun Ekosistemi</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div>
+                        <h3>GitHub &amp; LinkedIn</h3>
+                        <p>Dünyanın en büyük yazılım geliştirici işbirliği platformu GitHub ve küresel profesyonel iş ağı LinkedIn.</p>
+                    </div>
+                    <div class="product-tags">
+                        <span>GitHub</span>
+                        <span>VS Code</span>
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Önemli Dönüm Noktaları Bölümü -->
+    <section id="tarihce">
+        <div class="container">
+            <h2 class="section-title">Önemli Dönüm Noktaları</h2>
+            <div class="timeline-list">
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">1975</span>
+                    <h3>Microsoft'un Kuruluşu</h3>
+                    <p>Bill Gates ve Paul Allen, Altair 8800 bilgisayarı için BASIC programlama dili yorumlayıcıları geliştirmek üzere şirketi kurdu.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-year">1985</span>
+                    <h3>Windows 1.0'ın Piyasaya Sürülmesi</h3>
+                    <p>Grafik kullanıcı arayüzüne sahip ilk Windows sürümü yayınlanarak kişisel bilgisayar kullanımında yeni bir dönem başlatıldı.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-year">2010</span>
+                    <h3>Microsoft Azure'un Başlangıcı</h3>
+                    <p>Şirket, bulut bilişim altyapısı Windows Azure'u (günümüzde Microsoft Azure) kullanıma sunarak bulut teknolojilerine adım attı.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-year">2014</span>
+                    <h3>Satya Nadella Dönemi ve Bulut Dönüşümü</h3>
+                    <p>CEO görevine gelen Satya Nadella liderliğinde «Önce Bulut, Önce Yapay Zeka» vizyonuyla şirket küresel ölçekte yeniden konumlandı.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-year">2023 – 2026</span>
+                    <h3>Yapay Zeka Çağı ve Stratejik Büyüme</h3>
+                    <p>Copilot ekosisteminin tüm ürünlere entegrasyonu ve Activision Blizzard satın alımıyla yapay zeka ile dijital eğlence alanlarında liderlik pekiştirildi.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Resmi Bağlantılar Bölümü -->
+    <section id="iletisim">
+        <div class="container">
+            <h2 class="section-title">Resmi Bağlantılar</h2>
+            <div class="links-grid">
+                
+                <a href="https://www.microsoft.com" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <span class="link-label">Web Sitesi</span>
+                    <span class="link-value">microsoft.com &rarr;</span>
+                </a>
+
+                <a href="https://github.com/microsoft" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <span class="link-label">GitHub</span>
+                    <span class="link-value">github.com/microsoft &rarr;</span>
+                </a>
+
+                <a href="https://www.linkedin.com/company/microsoft" target="_blank" rel="noopener noreferrer" class="link-card">
+                    <span class="link-label">LinkedIn</span>
+                    <span class="link-value">linkedin.com/company/microsoft &rarr;</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Microsoft Corporation Şirket Profili • HTML &amp; CSS ile hazırlanmıştır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
